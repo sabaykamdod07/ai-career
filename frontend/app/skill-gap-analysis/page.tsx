@@ -98,7 +98,7 @@ export default function SkillGapAnalysis() {
 
     const fetchData = async () => {
       try {
-        const res  = await fetch(`http://localhost:8000/api/hindsight?user_id=${encodeURIComponent(userId)}`);
+        const res  = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/hindsight?user_id=${encodeURIComponent(userId)}`);
         const data = await res.json();
         const memories: string[] = data.memories || [];
 

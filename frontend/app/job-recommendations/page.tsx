@@ -59,7 +59,7 @@ export default function CareerCommandCenter() {
     formData.append('session_id', sessionId);   // ← pass session_id
 
     try {
-      const res  = await fetch('http://localhost:8000/api/upload-resume', {
+      const res  = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/upload-resume`, {
         method: 'POST',
         body: formData,
       });
@@ -92,7 +92,7 @@ export default function CareerCommandCenter() {
 
     try {
       const res  = await fetch(
-        `http://localhost:8000/api/search-jobs?session_id=${sessionId}`
+        `${process.env.NEXT_PUBLIC_API_URL}/api/search-jobs?session_id=${sessionId}`
       );
       const data = await res.json();
 
